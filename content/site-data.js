@@ -73,7 +73,7 @@ window.SITE_DATA = {
 
     // Optional: your supervisor(s). Hidden when empty.
     // ➜ ADD e.g. [{ name: "Prof. …", url: "https://…" }]
-    supervisors: [Dinabandhu Pradhan],
+    supervisors: [{ name: "Dinabandhu Pradhan", url: "" }],
 
     // Newest first. `period` is free text. Empty `details` are hidden.
     education: [
@@ -223,9 +223,17 @@ window.SITE_DATA = {
     ],
 
     teaching: [
-      2026-27: Data Structures using C++ (NMCC 519)
-     2025-26: Graph Algorithms (NMCD 305)// { title: "Teaching assistant, Course name", where: "Department, IIT (ISM) Dhanbad", year: "2025" }
-    ],
+  {
+    title: "Data Structures using C++ (NMCC 519)",
+    where: "IIT (ISM) Dhanbad",
+    year: "2026–27"
+  },
+  {
+    title: "Graph Algorithms (NMCD 305)",
+    where: "IIT (ISM) Dhanbad",
+    year: "2025–26"
+  }
+],
     service: [
       // { title: "Reviewer for …", where: "", year: "" }
     ]
