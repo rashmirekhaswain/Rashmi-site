@@ -34,8 +34,7 @@ window.SITE_DATA = {
 
     // ✎ DRAFT — one or two sentences shown beside the graph on the home screen.
     intro:
-      "I work in structural and algorithmic graph theory. I am especially interested in how graph colourings can be transformed into one another (Kempe connectedness) and in the pursuit–evasion game of Cops and Robbers.",
-
+      "I work in structural graph theory and graph coloring. I am especially interested in how the structure of a graph influence its other parameters."
     // Set src to "" to hide the photograph (a monogram is shown instead).
     photo: {
       src: "assets/photo.jpg",
@@ -68,13 +67,13 @@ window.SITE_DATA = {
   about: {
     // ✎ DRAFT — each string is one paragraph. Replace with your own words.
     bio: [
-      "I am a PhD researcher in the Department of Mathematics and Computing at the Indian Institute of Technology (ISM) Dhanbad. My research is in structural and algorithmic graph theory, with a focus on graph colouring and Kempe connectedness, and on the game of Cops and Robbers.",
+      "I am a PhD researcher in the Department of Mathematics and Computing at the Indian Institute of Technology (ISM) Dhanbad. My research is in structural graph theory and graph coloring.",
       "Before moving to Dhanbad I completed an M.Sc. in Mathematics at Ravenshaw University (2022) and a B.Sc. in Mathematics at Berhampur University (2020)."
     ],
 
     // Optional: your supervisor(s). Hidden when empty.
     // ➜ ADD e.g. [{ name: "Prof. …", url: "https://…" }]
-    supervisors: [],
+    supervisors: [Dinabandhu Pradhan],
 
     // Newest first. `period` is free text. Empty `details` are hidden.
     education: [
@@ -186,20 +185,20 @@ window.SITE_DATA = {
       {
         title: "Rank holder certificate",
         issuer: "Berhampur University",
-        year: ""                              // ➜ ADD year if you like
+        year: "2020"                              // ➜ ADD year if you like
       },
       {
         title: "Rajya Puraskar",
         issuer: "The Bharat Scouts and Guides, Odisha State",
-        year: ""                              // ➜ ADD year if you like
+        year: "2015"                              // ➜ ADD year if you like
       },
       {
-        title: "GATE 2023 — All India Rank 671 (score 459)",
+        title: "GATE 2023",
         issuer: "Graduate Aptitude Test in Engineering",
         year: 2023
       },
       {
-        title: "IIT JAM 2021 — All India Rank 1237",
+        title: "IIT JAM 2021",
         issuer: "Joint Admission Test for M.Sc.",
         year: 2021
       }
@@ -208,13 +207,24 @@ window.SITE_DATA = {
     fellowships: [
       {
         title: "Institute of Mathematics and Applications scholarship programme",
-        issuer: "",                           // ➜ ADD awarding body wording if different
+        issuer: "Institute of Mathematics and Applications, BBSR, Odisha",                           // ➜ ADD awarding body wording if different
         year: "2020 – 2022"
       }
     ],
 
+    // Courses, schools and workshops you attended.
+    courses: [
+      {
+        // ➜ ADD the course title (e.g. "GIAN course: <title>"), the host institute and the instructor.
+        title: "Global Initiative of Academic Networks (GIAN) course (Grade A)",
+        where: "IIT (ISM) Dhanbad",
+        year: 2025
+      }
+    ],
+
     teaching: [
-      // { title: "Teaching assistant, Course name", where: "Department, IIT (ISM) Dhanbad", year: "2025" }
+      2026-27: Data Structures using C++ (NMCC 519)
+     2025-26: Graph Algorithms (NMCD 305)// { title: "Teaching assistant, Course name", where: "Department, IIT (ISM) Dhanbad", year: "2025" }
     ],
     service: [
       // { title: "Reviewer for …", where: "", year: "" }
