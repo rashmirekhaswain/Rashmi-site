@@ -25,7 +25,7 @@ window.SITE_DATA = {
       "I work in structural graph theory and graph coloring. I am especially interested in how the structure of a graph influences its other parameters.",
 
     photo: {
-      src: "assets/photo.jpg",
+      src: "",
       alt: "Portrait of Rashmi Rekha Swain"
     },
 
