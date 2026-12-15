@@ -22,7 +22,7 @@ window.SITE_DATA = {
     location: "Dhanbad, Jharkhand, India",
 
     intro:
-      "When can we turn one graph colouring into another through local colour swaps? How many cops does it take to catch a robber on a graph? I study how the patterns a graph contains or avoids shape the answers.",
+      "Hey, it's Rashmi! I work in structural graph theory and study different variants of graph coloring. So far, my research has focused on graph classes defined by forbidden induced subgraphs. It’s exciting to see how forbidding small configurations in a graph can influence it's other parameters. When can we turn one graph colouring into another through local colour swaps? How many cops does it take to catch a robber on a graph? I study how the patterns a graph contains or avoids shape the answers.",
 
     photo: {
       src: "assets/og-image.jpeg",
