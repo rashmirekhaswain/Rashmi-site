@@ -131,7 +131,8 @@
   /* ---------- Research -------------------------------------------------- */
   function Research(data) {
     var pubs = list(data.publications);
-    var cards = list(data.research.themes).map(function (t) {
+    var themes = list(data.research.themes).filter(function (theme) { return nonEmpty(theme.summary); });
+    var cards = themes.map(function (t) {
       var related = pubs.filter(function (p) { return list(p.topics).indexOf(t.id) !== -1; })
         .sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
       return h("article", { class: "theme", id: "theme-" + t.id }, [
@@ -147,8 +148,8 @@
       ]);
     });
     return h("div", { class: "wrap" }, [
-      sectionHeading("research-title", "Research themes", data.research.intro),
-      h("div", { class: "themes" }, cards)
+      sectionHeading("research-title", "Research", data.research.intro),
+      cards.length ? h("div", { class: "themes" }, cards) : null
     ]);
   }
 
