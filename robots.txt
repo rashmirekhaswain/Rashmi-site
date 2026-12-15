@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# ➜ Replace with your real address once you have one.
-Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+Sitemap: https://rashmirekhaswain.github.io/Rashmi-site/sitemap.xml

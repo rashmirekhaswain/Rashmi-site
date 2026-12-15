@@ -11,8 +11,6 @@
   <meta name="author" content="Rashmi Rekha Swain">
   <meta name="keywords" content="graph theory, graph colouring, Kempe chains, Kempe connectedness, Cops and Robbers, structural graph theory, algorithmic graph theory, IIT ISM Dhanbad">
 
-  <!-- ➜ After you choose your web address, replace https://YOUR-DOMAIN.example/ below
-       (in this canonical link, the og:/twitter: tags, the JSON-LD, robots.txt and sitemap.xml). -->
   <link rel="canonical" href="https://rashmirekhaswain.github.io/Rashmi-site/">
 
   <!-- Social sharing -->
@@ -20,15 +18,15 @@
   <meta property="og:site_name" content="Rashmi Rekha Swain">
   <meta property="og:title" content="Rashmi Rekha Swain — Graph theory researcher">
   <meta property="og:description" content="PhD researcher at IIT (ISM) Dhanbad. Graph colouring, Kempe connectedness, Cops and Robbers.">
-  <meta property="og:url" content="https://YOUR-DOMAIN.example/">
-  <meta property="og:image" content="https://YOUR-DOMAIN.example/assets/og-image.png">
+  <meta property="og:url" content="https://rashmirekhaswain.github.io/Rashmi-site/">
+  <meta property="og:image" content="https://rashmirekhaswain.github.io/Rashmi-site/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Rashmi Rekha Swain — graph theory researcher, with a small coloured graph">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rashmi Rekha Swain — Graph theory researcher">
   <meta name="twitter:description" content="PhD researcher at IIT (ISM) Dhanbad. Graph colouring, Kempe connectedness, Cops and Robbers.">
-  <meta name="twitter:image" content="https://YOUR-DOMAIN.example/assets/og-image.png">
+  <meta name="twitter:image" content="https://rashmirekhaswain.github.io/Rashmi-site/assets/og-image.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
@@ -57,42 +55,40 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" data-bind="brand">Rashmi Rekha Swain</a>
-      <nav class="site-nav" aria-label="Primary" id="site-nav"></nav>
+      <a class="brand" href="./" data-bind="brand" aria-current="page">Rashmi Rekha Swain</a>
+      <nav class="site-nav" aria-label="Primary" id="site-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">About</a></li>
+          <li data-page="research"><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li data-page="activities"><a href="activities.html">Activities</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Every section below is generated from content/site-data.js -->
-    <section class="hero" id="intro" aria-labelledby="hero-title"></section>
-    <section class="section" id="about" aria-labelledby="about-title"></section>
-    <section class="section section--tint" id="research" aria-labelledby="research-title"></section>
-    <section class="section" id="publications" aria-labelledby="publications-title"></section>
-    <section class="section section--tint" id="activities" aria-labelledby="activities-title"></section>
-    <section class="section" id="contact" aria-labelledby="contact-title"></section>
+    <section class="hero" id="intro" aria-labelledby="hero-title">
+      <noscript>
+        <div class="wrap">
+          <h1 id="hero-title">Rashmi Rekha Swain</h1>
+          <p>PhD researcher in the Department of Mathematics and Computing at IIT (ISM) Dhanbad.
+             I work on structural graph theory, graph colouring, Kempe connectedness and Cops and Robbers.</p>
+        </div>
+      </noscript>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner" id="footer"></div>
   </footer>
 
-  <noscript>
-    <div class="wrap noscript">
-      <h1>Rashmi Rekha Swain</h1>
-      <p>PhD researcher, Department of Mathematics and Computing, Indian Institute of Technology (ISM) Dhanbad.
-         Research interests: structural and algorithmic graph theory, graph colouring and Kempe connectedness, Cops and Robbers.</p>
-      <p>Contact: <a href="mailto:rashmirekhaswain2000@gmail.com">rashmirekhaswain2000@gmail.com</a></p>
-      <p>This page builds its content with JavaScript; please enable it to see publications and further details.</p>
-    </div>
-  </noscript>
-
   <script src="content/site-data.js"></script>
   <script src="js/components.js"></script>
   <script src="js/graph.js"></script>
-  <script src="js/publications.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

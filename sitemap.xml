@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- ➜ Replace YOUR-DOMAIN.example with your real address. -->
-  <url><loc>https://rashmirekhaswain.github.io/Rashmi-site/</loc>
+  <url><loc>https://rashmirekhaswain.github.io/Rashmi-site/</loc></url>
+  <url><loc>https://rashmirekhaswain.github.io/Rashmi-site/about.html</loc></url>
+  <url><loc>https://rashmirekhaswain.github.io/Rashmi-site/research.html</loc></url>
+  <url><loc>https://rashmirekhaswain.github.io/Rashmi-site/publications.html</loc></url>
+  <url><loc>https://rashmirekhaswain.github.io/Rashmi-site/activities.html</loc></url>
+  <url><loc>https://rashmirekhaswain.github.io/Rashmi-site/contact.html</loc></url>
 </urlset>

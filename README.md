@@ -1,21 +1,26 @@
 # Rashmi Rekha Swain — academic website
 
-A fast, accessible, single-page academic site. Plain HTML, CSS and JavaScript:
-**no build step, no framework, no trackers, no external requests** (fonts are bundled).
+A fast, accessible, multi-page academic site built with plain HTML, CSS and JavaScript.
+The site uses bundled fonts and runs directly from a static server.
 The whole folder is roughly 300 KB zipped, most of it fonts and the share image.
 
 ```
-index.html               page shell + SEO / social metadata
+index.html               introduction and interactive graph
+about.html               biography and education
+research.html            research themes and related papers
+publications.html        papers and preprints
+activities.html          teaching, honours and other activities
+contact.html             email, affiliation and profiles
 content/site-data.js     ★ ALL your content lives here — this is the file you edit
 css/style.css            colours, fonts and layout (design tokens at the top)
 css/fonts.css            self-hosted Newsreader + Source Sans 3
 js/components.js         reusable components: Hero, About, Research, Activities, Contact …
 js/publications.js       publication list, filters, search, abstracts
 js/graph.js              the interactive Kempe-chain graph in the opening section
-js/main.js               assembles the page
+js/main.js               renders the current page and redirects old section links
 assets/                  photo.jpg, favicon, og-image.png (social preview), fonts/
 examples/                sample-publications.js (fake placeholders: template and preview)
-robots.txt, sitemap.xml  search-engine helpers (update the address — see below)
+robots.txt, sitemap.xml  search-engine helpers
 ```
 
 ## 1. Preview it
@@ -27,10 +32,9 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-(or `npx serve`, or the VS Code “Live Server” extension). Opening `index.html` by
-double-clicking also works in most browsers.
+The VS Code Live Server extension also works.
 
-To see what a full publication list looks like, open **`http://localhost:8000/?demo`**.
+To see what a full publication list looks like, open **`http://localhost:8000/publications.html?demo`**.
 It loads the clearly-labelled *sample* entries from `examples/`; they are not real papers
 and never appear without `?demo`.
 
@@ -38,8 +42,8 @@ and never appear without `?demo`.
 
 Open **`content/site-data.js`**. It is commented throughout. Rules of thumb:
 
-* **Empty means hidden.** A blank field, empty list, or empty section simply does not appear.
-  (Talks, teaching and service are empty now, so those blocks are hidden.)
+* **Empty means hidden.** Blank fields and empty lists are hidden. The navigation
+  hides Research or Activities when the corresponding page has no entries.
 * **Markers in the file:** `✎ DRAFT` = wording I wrote from your CV and research interests,
   so please check it describes *your* work; `➜ ADD` = information I did not have.
 * **Add a paper:** copy a block from `examples/sample-publications.js` into `publications: [ … ]`.
@@ -57,7 +61,7 @@ Open **`content/site-data.js`**. It is commented throughout. Rules of thumb:
   `person.profiles`; non-empty ones are listed in *Contact*.
 * **Themes:** edit, add or remove entries under `research.themes`.
 * **Maths in abstracts:** abstracts are plain text (Unicode such as ≤, ∈, χ(G) works).
-  If you later want LaTeX rendering, add KaTeX to `index.html`.
+  If you later want LaTeX rendering, add KaTeX to `publications.html`.
 
 ## 3. Colours, fonts, graph
 
@@ -69,16 +73,13 @@ Open **`content/site-data.js`**. It is commented throughout. Rules of thumb:
 
 ## 4. Deploy (free options)
 
-Upload the whole folder as-is: it is already a finished static site.
+Upload changes to the repository root. The GitHub Pages workflow deploys commits to `main`.
 
-* **GitHub Pages:** create a repository (e.g. `rashmi-swain.github.io`), upload these files,
-  then *Settings → Pages → Deploy from branch → main / root*.
 * **Netlify / Cloudflare Pages:** drag the folder onto the dashboard (no build command, publish directory `/`).
 * **Institute web space:** copy the files to your public_html / web directory.
 
-**After you know your web address,** replace `https://YOUR-DOMAIN.example/` in:
-`index.html` (canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD), `robots.txt`, `sitemap.xml`,
-and set `site.url` in `content/site-data.js`. Then test the preview card by sharing the link in a chat.
+If the site moves, update the canonical and sharing URLs in the HTML files, the URLs in
+`robots.txt` and `sitemap.xml`, and `site.url` in `content/site-data.js`.
 You may delete the `examples/` folder before publishing (it is only used by `?demo`).
 
 ## 5. Accessibility and performance notes
@@ -88,9 +89,8 @@ You may delete the `examples/` folder before publishing (it is only used by `?de
   (filled / half / dashed), never colour alone; the graph's vertex colours also differ by marker.
 * Animations are tiny (CSS transitions and a short spring on the graph) and fully disabled for
   reduced-motion users. No images other than the portrait; fonts are Latin-subset WOFF2 with `font-display: swap`.
-* Content is rendered by JavaScript from `site-data.js`; a `<noscript>` fallback carries your
-  name, affiliation and email. Search engines run JavaScript, but if you want maximum indexing
-  later, a small pre-render step can be added without changing the data file.
+* Navigation links are in the HTML. JavaScript renders each page's content from `site-data.js`.
+  The home page includes a short biography for readers with JavaScript disabled.
 
 ## Licences
 
