@@ -93,43 +93,12 @@ window.SITE_DATA = {
 
     themes: [
       {
-        id: "kempe",
-        title: "Graph colouring and Kempe connectedness",
-        summary:
-          "A proper colouring gives adjacent vertices different colours. A Kempe change picks two colours and swaps them along a connected piece of the graph where only those two colours appear (a Kempe chain); the result is again a proper colouring. A graph is Kempe connected when any two of its k-colourings can be linked by a sequence of such swaps, so the question is how rich the “space” of colourings really is. I am also interested in how many colours graphs from a hereditary class need, for example graphs with forbidden induced paths and cycles.",
-        keywords: [
-          "Kempe chains",
-          "Kempe equivalence",
-          "reconfiguration",
-          "k-colourings",
-          "chromatic bounds"
-        ]
       },
       {
-        id: "cops",
-        title: "Cops and Robbers",
-        summary:
-          "Cops and Robbers is a pursuit–evasion game on a graph: cops and a robber take turns moving along edges, and the cops win by catching the robber. The cop number of a graph is the fewest cops that can always win. Its value is tied closely to the structure of the graph, which makes the game a natural lens on that structure.",
-        keywords: [
-          "cop number",
-          "pursuit–evasion",
-          "cop-win graphs",
-          "graph searching"
-        ]
+       
       },
       {
-        id: "structural",
-        title: "Structural and algorithmic graph theory",
-        summary:
-          "Which structures must appear, or can be avoided, in graphs from a given family? Describing such families, for instance graphs that forbid certain induced subgraphs, often reveals when a problem becomes easy and when it stays hard, and links combinatorial structure to algorithms.",
-        keywords: [
-          "forbidden induced subgraphs",
-          "hereditary graph classes",
-          "graph algorithms",
-          "combinatorics"
-        ]
-      }
-    ]
+      
   },
 
   publications: [
