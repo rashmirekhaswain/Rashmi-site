@@ -54,7 +54,7 @@
       h("div", { class: "pub-top" }, [badge,
         h("p", { class: "pub-venue" }, [nonEmpty(p.venue) ? p.venue : "", nonEmpty(p.venue) && p.year ? ", " : "", p.year ? String(p.year) : ""])
       ]),
-      h("h4", { class: "pub-title", id: "pub-" + p.id + "-t", text: p.title }),
+      h("h3", { class: "pub-title", id: "pub-" + p.id + "-t", text: p.title }),
       authorsNode(p.authors, mine),
       topics.length ? h("ul", { class: "pub-topics", "aria-label": "Topics" }, topics.map(function (t) { return h("li", { text: t }); })) : null,
       linkRow(p),
@@ -69,8 +69,7 @@
     var mine = [data.person.name].concat(list(data.person.nameVariants)).map(function (s) { return s.trim().toLowerCase(); });
 
     var wrap = h("div", { class: "wrap" });
-    wrap.appendChild(ui.sectionHeading("publications-title", "Publications", "Papers and preprints",
-      pubs.length ? "Grouped by year. Each entry states clearly whether it is published, accepted or a preprint." : null));
+    wrap.appendChild(ui.sectionHeading("publications-title", "Papers and preprints"));
     mount.appendChild(wrap);
 
     if (!pubs.length) {
@@ -128,7 +127,7 @@
     var groups = h("div", { class: "pub-groups" });
     years.forEach(function (y) {
       var sec = h("section", { class: "year-group", dataset: { year: y }, "aria-labelledby": "year-" + y }, [
-        h("h3", { class: "year", id: "year-" + y, text: String(y) }),
+        h("h2", { class: "year", id: "year-" + y, text: String(y) }),
         h("div", { class: "year-list" }, pubs.filter(function (p) { return (p.year || "Undated") === y; }).map(function (p) { return entry(p, themeTitles, mine); }))
       ]);
       groups.appendChild(sec);
@@ -181,11 +180,5 @@
     el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
     var s = el.querySelector("a, summary"); if (s) s.focus({ preventScroll: true });
   }
-  document.addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest("a[data-goto]");
-    if (!a) return;
-    ev.preventDefault(); history.replaceState(null, "", "#pub-" + a.dataset.goto); goTo(a.dataset.goto);
-  });
-
   window.Site.publications = { render: render, goTo: goTo };
 })();

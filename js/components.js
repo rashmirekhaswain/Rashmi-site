@@ -42,10 +42,9 @@
     }, [label].concat(external ? [h("span", { class: "sr-only", text: " (opens in a new tab)" })] : []));
   }
 
-  function sectionHeading(id, eyebrow, title, intro) {
+  function sectionHeading(id, title, intro) {
     return h("header", { class: "section-head" }, [
-      h("p", { class: "eyebrow", text: eyebrow }),
-      h("h2", { id: id, text: title }),
+      h("h1", { id: id, text: title }),
       nonEmpty(intro) ? h("p", { class: "section-intro", text: intro }) : null
     ]);
   }
@@ -54,23 +53,6 @@
     linkedin: "LinkedIn", orcid: "ORCID", googleScholar: "Google Scholar", arxiv: "arXiv",
     dblp: "dblp", mathscinet: "MathSciNet", zbmath: "zbMATH Open", researchgate: "ResearchGate", github: "GitHub"
   };
-
-  /* ---------- Navigation ------------------------------------------------ */
-  function Nav(data, present) {
-    var items = [
-      ["about", "About"], ["research", "Research"], ["publications", "Publications"],
-      ["activities", "Activities"], ["contact", "Contact"]
-    ].filter(function (i) { return present[i[0]]; });
-    var frag = document.createDocumentFragment();
-    var ul = h("ul", { class: "nav-list" }, items.map(function (i) {
-      return h("li", null, h("a", { href: "#" + i[0], dataset: { section: i[0] }, text: i[1] }));
-    }));
-    if (nonEmpty(data.person.cv)) {
-      ul.appendChild(h("li", null, h("a", { class: "nav-cv", href: data.person.cv, download: "", text: "CV" })));
-    }
-    frag.appendChild(ul);
-    return frag;
-  }
 
   /* ---------- Hero ------------------------------------------------------ */
   function Hero(data) {
@@ -84,7 +66,7 @@
 
     var cvLink = nonEmpty(p.cv)
       ? h("a", { class: "btn btn--ghost", href: p.cv, download: "" }, [h("span", { text: "Download CV" }), h("span", { class: "sr-only", text: " (PDF)" })])
-      : h("span", { class: "btn btn--ghost is-disabled", "aria-disabled": "true", title: "The CV file has not been added yet" }, "CV · coming soon");
+      : null;
 
     var interestTags = list(data.research.themes).map(function (t) { return h("li", { text: t.title }); });
 
@@ -101,9 +83,9 @@
       nonEmpty(p.intro) ? h("p", { class: "lede", text: p.intro }) : null,
       interestTags.length ? h("ul", { class: "chips", "aria-label": "Research areas" }, interestTags) : null,
       h("div", { class: "cta" }, [
-        h("a", { class: "btn btn--primary", href: "#publications", text: "Publications" }),
+        h("a", { class: "btn btn--primary", href: "publications.html", text: "Publications" }),
         cvLink,
-        h("a", { class: "btn btn--ghost", href: "#contact", text: "Contact" })
+        h("a", { class: "btn btn--ghost", href: "contact.html", text: "Contact" })
       ])
     ]);
 
@@ -127,7 +109,7 @@
       return h("li", { class: "tl-item" }, [
         h("p", { class: "tl-when", text: e.period || "" }),
         h("div", { class: "tl-body" }, [
-          h("h4", { text: e.degree }),
+          h("h3", { text: e.degree }),
           h("p", { class: "tl-where", text: e.institution }),
           details.length ? h("ul", { class: "tl-details" }, details.map(function (d) { return h("li", { text: d }); })) : null
         ])
@@ -135,11 +117,11 @@
     });
 
     return h("div", { class: "wrap" }, [
-      sectionHeading("about-title", "About", "Background and education"),
+      sectionHeading("about-title", "Background and education"),
       h("div", { class: "about-grid" }, [
         h("div", { class: "prose" }, bio.concat([supNode])),
         edu.length ? h("div", { class: "education" }, [
-          h("h3", { class: "mini-title", text: "Education" }),
+          h("h2", { class: "mini-title", text: "Education" }),
           h("ol", { class: "timeline" }, edu)
         ]) : null
       ])
@@ -153,19 +135,19 @@
       var related = pubs.filter(function (p) { return list(p.topics).indexOf(t.id) !== -1; })
         .sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
       return h("article", { class: "theme", id: "theme-" + t.id }, [
-        h("h3", { text: t.title }),
+        h("h2", { text: t.title }),
         h("p", { text: t.summary }),
         list(t.keywords).length ? h("ul", { class: "keywords", "aria-label": "Keywords" }, t.keywords.map(function (k) { return h("li", { text: k }); })) : null,
         related.length ? h("div", { class: "theme-papers" }, [
-          h("h4", { text: "Related papers" }),
+          h("h3", { text: "Related papers" }),
           h("ul", null, related.map(function (p) {
-            return h("li", null, h("a", { href: "#pub-" + p.id, dataset: { goto: p.id }, text: p.title }));
+            return h("li", null, h("a", { href: "publications.html#pub-" + p.id, text: p.title }));
           }))
         ]) : null
       ]);
     });
     return h("div", { class: "wrap" }, [
-      sectionHeading("research-title", "Research", "Themes", data.research.intro),
+      sectionHeading("research-title", "Research themes", data.research.intro),
       h("div", { class: "themes" }, cards)
     ]);
   }
@@ -197,10 +179,10 @@
           ])
         ]);
       });
-      return h("article", { class: "act-block" + (anyYear ? " has-years" : "") }, [h("h3", { text: b.title }), h("ul", { class: "act-list" }, items)]);
+      return h("article", { class: "act-block" + (anyYear ? " has-years" : "") }, [h("h2", { text: b.title }), h("ul", { class: "act-list" }, items)]);
     });
     return h("div", { class: "wrap" }, [
-      sectionHeading("activities-title", "Activities", "Talks, honours and academic life"),
+      sectionHeading("activities-title", "Talks, honours and academic life"),
       h("div", { class: "act-grid" }, blocks)
     ]);
   }
@@ -213,12 +195,12 @@
         return h("li", null, extLink(p.profiles[k], PROFILE_LABELS[k] || k));
       });
     return h("div", { class: "wrap" }, [
-      sectionHeading("contact-title", "Contact", "Get in touch", "I am glad to hear from fellow researchers, prospective collaborators and anyone curious about graph theory."),
+      sectionHeading("contact-title", "Get in touch", "I am glad to hear from fellow researchers, prospective collaborators and anyone curious about graph theory."),
       h("div", { class: "contact-grid" }, [
         h("div", null, [
-          h("h3", { class: "mini-title", text: "Email" }),
+          h("h2", { class: "mini-title", text: "Email" }),
           h("p", { class: "contact-email" }, h("a", { href: "mailto:" + p.email, text: p.email })),
-          h("h3", { class: "mini-title", text: "Affiliation" }),
+          h("h2", { class: "mini-title", text: "Affiliation" }),
           h("address", { class: "affil-block" }, [
             h("span", { text: p.position }), h("br"),
             h("span", { text: p.department }), h("br"),
@@ -227,7 +209,7 @@
           ])
         ]),
         profiles.length ? h("div", null, [
-          h("h3", { class: "mini-title", text: "Profiles" }),
+          h("h2", { class: "mini-title", text: "Profiles" }),
           h("ul", { class: "profile-links" }, profiles)
         ]) : null
       ])
@@ -247,7 +229,7 @@
   window.Site = window.Site || {};
   window.Site.ui = {
     h: h, nonEmpty: nonEmpty, list: list, extLink: extLink, sectionHeading: sectionHeading,
-    Nav: Nav, Hero: Hero, About: About, Research: Research, Activities: Activities,
+    Hero: Hero, About: About, Research: Research, Activities: Activities,
     Contact: Contact, Footer: Footer, activityBlocks: activityBlocks
   };
 })();
