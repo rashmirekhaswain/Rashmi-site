@@ -22,7 +22,7 @@ window.SITE_DATA = {
     location: "Dhanbad, Jharkhand, India",
 
     intro:
-      "Hey, it's Rashmi! I work in structural graph theory and study different variants of graph coloring. So far, my research has focused on graph classes defined by forbidden induced subgraphs. It’s exciting to see how forbidding small configurations in a graph can influence it's other parameters."
+      "Hey, it's Rashmi! I work in structural graph theory and study different variants of graph coloring. So far, my research has focused on graph classes defined by forbidden induced subgraphs. It’s exciting to see how forbidding small configurations in a graph can influence it's other parameters.
     photo: {
       src: "assets/og-image.jpeg",
       alt: "Portrait of Rashmi Rekha Swain"
