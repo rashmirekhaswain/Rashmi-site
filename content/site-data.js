@@ -22,8 +22,7 @@ window.SITE_DATA = {
     location: "Dhanbad, Jharkhand, India",
 
     intro:
-      "I work in structural graph theory and graph coloring. I am especially interested in how the structure of a graph influences its other parameters.",
-
+      "Hey, it's Rashmi! I work in structural graph theory and study different variants of graph coloring. So far, my research has focused on graph classes defined by forbidden induced subgraphs. It’s exciting to see how forbidding small configurations in a graph can influence it's other parameters."
     photo: {
       src: "assets/og-image.jpeg",
       alt: "Portrait of Rashmi Rekha Swain"
@@ -38,19 +37,19 @@ window.SITE_DATA = {
       linkedin: "https://www.linkedin.com/in/rashmi-rekha-swain-0321ba233",
       orcid: "",
       googleScholar: "https://scholar.google.com/citations?user=Oxcko-4AAAAJ&hl=en",
-      arxiv: "",
+      arxiv: " ",
       dblp: "",
       mathscinet: "",
-      zbmath: "",
+     
       researchgate: "",
-      github: ""
+     
     }
   },
 
   about: {
     bio: [
-      "I am a PhD researcher in the Department of Mathematics and Computing at the Indian Institute of Technology (ISM) Dhanbad. My research is in structural graph theory and graph coloring.",
-      "Before moving to Dhanbad I completed an M.Sc. in Mathematics at Ravenshaw University (2022) and a B.Sc. in Mathematics at Berhampur University (2020)."
+      "I am a PhD scholar in the Department of Mathematics and Computing at the Indian Institute of Technology Dhanbad, specializing in graph theory.",
+      "Before moving to Dhanbad, I completed an M.Sc. in Mathematics at Ravenshaw University (2022), and a B.Sc. in Mathematics at Berhampur University (2020). I love painting, and I love the fact that, being a researcher in graph theory, I will always be surrounded by drawings."
     ],
 
     supervisors: [
@@ -72,7 +71,7 @@ window.SITE_DATA = {
         institution: "Ravenshaw University",
         period: "2022",
         details: [
-          "Graduated with 94.20%; fourth place in the Department of Mathematics.",
+          "Graduated with 94.20%",
           "Selected for the Institute of Mathematics and Applications scholarship programme, 2020–2022."
         ]
       },
@@ -81,7 +80,7 @@ window.SITE_DATA = {
         institution: "Berhampur University",
         period: "2020",
         details: [
-          "Graduated with 89.30%; second place in the Department of Mathematics."
+          "Graduated with 89.30%; second-place holder in the Department of Mathematics."
         ]
       }
     ]
