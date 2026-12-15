@@ -88,17 +88,12 @@ window.SITE_DATA = {
   },
 
   research: {
-    intro:
-      "My work sits at the meeting point of structure and algorithms: understanding how the shape of a graph constrains what can be done on it.",
-
+    intro: "",
     themes: [
-      {
-      },
-      {
-       
-      },
-      {
-      
+      { id: "kempe", title: "Graph colouring" },
+      { id: "cops", title: "Cops and Robbers" },
+      { id: "structural", title: "Structural and algorithmic graph theory" }
+    ]
   },
 
   publications: [
